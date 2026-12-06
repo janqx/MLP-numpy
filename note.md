@@ -57,7 +57,7 @@ $$
 ### 反向传播
 - 输出层梯度: 
 $$
-\frac{\partial L}{\partial \mathbf{Z}^{(2)}}=\frac{\partial L}{\partial \mathbf{\hat{Y}}} \odot \text{Sigmoid}'(\mathbf{Z}^{(2)})=\frac{\hat{Y}-Y}{\hat{Y} \odot (1-\hat{Y})} \odot (\hat{Y} \odot (1-\hat{Y}))=\hat{Y}-Y \in \mathbb{R}^{m \times 1}
+\frac{\partial L}{\partial \mathbf{Z}^{(2)}}=\frac{\partial L}{\partial \mathbf{\hat{Y}}} \odot \text{Sigmoid}'(\mathbf{Z}^{(2)})=\frac{\mathbf{\hat{Y}}-\mathbf{Y}}{m \cdot \mathbf{\hat{Y}} \odot (1-\mathbf{\hat{Y}})} \odot (\mathbf{\hat{Y}} \odot (1-\mathbf{\hat{Y}}))=\frac{\mathbf{\hat{Y}}-\mathbf{Y}}{m} \in \mathbb{R}^{m \times 1}
 $$
 $$
 \frac{\partial L}{\partial \mathbf{W}^{(2)}}=(\mathbf{A}^{(1)})^T \frac{\partial L}{\partial \mathbf{Z}^{(2)}} \in \mathbb{R}^{3 \times 1}
